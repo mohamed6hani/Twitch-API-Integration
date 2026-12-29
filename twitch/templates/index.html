@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live on Twitch</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Live on Twitch</h1>
+        <form id="search">
+            <input id="name" aria-label="Channel name or link" placeholder="Channel name or link" autocomplete="off" required>
+            <button>Show channel</button>
+        </form>
+    </header>
+    {% if demo %}<p class="demo">Demo with invented channels. Try SampleChess or SampleSleeper.</p>{% endif %}
+    <p id="problem" role="alert"></p>
+    <main>
+        <section id="channel" hidden></section>
+        <section>
+            <h2>Most watched right now <small id="updated"></small></h2>
+            <div id="live" class="cards"></div>
+        </section>
+    </main>
+</body>
+</html>
